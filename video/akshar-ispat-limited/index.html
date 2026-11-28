@@ -6,6 +6,23 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-FMTJ4MGKS7');
+  document.addEventListener('click', function(e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    if (href.indexOf('wa.me') !== -1 || href.indexOf('whatsapp.com') !== -1) {
+      gtag('event', 'whatsapp_click', { link_url: href, page_path: location.pathname });
+    } else if (href.indexOf('tel:') === 0) {
+      gtag('event', 'phone_click', { phone_number: href.replace('tel:', ''), page_path: location.pathname });
+    } else if (href.indexOf('mailto:') === 0) {
+      gtag('event', 'email_click', { email: href.replace('mailto:', ''), page_path: location.pathname });
+    }
+  });
+  document.addEventListener('submit', function(e) {
+    if (e.target && e.target.id === 'contactForm') {
+      gtag('event', 'generate_lead', { form_id: 'contactForm', page_path: location.pathname });
+    }
+  });
 </script>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Akshar Ispat Limited | Corporate Films in Ahmedabad, Gujarat | Mehul Prajapati</title><meta name="description" content="Akshar Ispat Limited is an established industrial manufacturer specializing in structural steel, high-tensile alloys, and heavy engineering metal components. This brand film captures their manufacturing facility, induction furnaces, automated rolling mills, and rigorous quality testing infrastructure through high-contrast industrial cinematography.. Filmed by Mehul Prajapati, commercial filmmaker and cinematographer in Ahmedabad, Gujarat."><meta name="keywords" content="Corporate Films, Cinematography, Mehul Prajapati, Ahmedabad, Gujarat"><meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="https://mehulcinematographer.com/video/akshar-ispat-limited/">
 <meta property="og:type" content="video.other">
